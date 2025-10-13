@@ -1,37 +1,35 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import "./style.css";
 
 function Detalles() {
+  const [joke, setJoke] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  const fetchJoke = async () => {
+    setLoading(true);
+    try {
+      const resp = await fetch("https://v2.jokeapi.dev/joke/Any?type=single");
+      const data = await resp.json();
+      setJoke(data.joke);
+    } catch (error) {
+      console.error("Error al obtener el chiste:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchJoke();
+  }, []);
+
   return (
     <div className="detalles">
-      <h1>📖 Descripción general</h1>
-      <p>
-        <strong>JokeAPI App</strong> es una aplicación que muestra chistes de forma dinámica
-        obtenidos desde una API externa. Su propósito es demostrar cómo una
-        aplicación React puede comunicarse con servicios web (APIs REST) y
-        actualizar la interfaz en tiempo real.
-      </p>
 
-      <p>
-        Esta aplicación no solo busca entretener, sino también servir como
-        ejemplo educativo sobre el consumo de APIs, manejo de estados, hooks y
-        componentes en React.
-      </p>
 
-      <p>
-        El proyecto fue desarrollado con enfoque moderno utilizando{" "}
-        <b>Vite + React</b> y está optimizado para funcionar tanto en versión
-        web como móvil.
-      </p>
-
-      <div className="detalles-extra">
-        <h3>🌍 Funcionalidades principales:</h3>
-        <ul>
-          <li>Visualizar chistes aleatorios desde la JokeAPI</li>
-          <li>Filtrar chistes por texto o categoría</li>
-          <li>Interfaz adaptable a diferentes dispositivos</li>
-          <li>Diseño oscuro moderno con estilo profesional</li>
-        </ul>
+      <div className="card">
+        <h2>😂 Chiste del día</h2>
+        {loading ? <p>Cargando...</p> : <p className="texto-chiste">{joke}</p>}
+        <button onClick={fetchJoke}>Nuevo chiste</button>
       </div>
     </div>
   );

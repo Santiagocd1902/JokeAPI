@@ -4,6 +4,19 @@ import "./style.css";
 function Informativa() {
   return (
     <div className="informativa">
+        <h1>📖 Descripción general</h1>
+      <p>
+        <strong>JokeAPI App</strong> es una aplicación que muestra chistes de forma dinámica
+        obtenidos desde una API externa. Su propósito es demostrar cómo una
+        aplicación React puede comunicarse con servicios web (APIs REST) y
+        actualizar la interfaz en tiempo real.
+      </p>
+
+      <p>
+        Esta aplicación no solo busca entretener, sino también servir como
+        ejemplo educativo sobre el consumo de APIs, manejo de estados, hooks y
+        componentes en React.
+      </p>
       <section className="info-section">
         <h2>👨‍💻 Desarrollador</h2>
         <p>
@@ -11,16 +24,6 @@ function Informativa() {
           de Ingeniería de Software apasionado por el desarrollo web, las bases
           de datos y la visualización de datos.
         </p>
-      </section>
-
-      <section className="info-section">
-        <h2>🧰 Tecnologías utilizadas</h2>
-        <ul>
-          <li>React.js + Vite</li>
-          <li>HTML5 / CSS3</li>
-          <li>JavaScript (Fetch API)</li>
-          <li>API pública: JokeAPI</li>
-        </ul>
       </section>
 
       <section className="info-section">
